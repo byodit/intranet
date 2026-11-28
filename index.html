@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BYOD Studios — UserHelpDesk</title>
+<title>BYOD Studios — Intranet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -358,6 +358,99 @@ header .brand{gap:12px;}
 header .brand-logo{width:126px;}
 @media(max-width:720px){header .brand-logo{width:112px;} .auth-card .brand-logo{width:205px;}}
 
+
+
+
+/* ---------- INTRANET-BEREICHE: an das Referenzdesign angepasst ---------- */
+.dashboard-welcome{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:clamp(22px,3vw,34px);margin:0 0 18px;
+  background:linear-gradient(120deg,#fff 0%,#f3f5ff 100%);
+  border:1px solid #e5e9f1;border-radius:18px;
+  box-shadow:0 5px 24px rgba(25,35,60,.045);
+}
+.dashboard-welcome .eyebrow,.card-kicker{
+  display:block;color:#6975d9;font-size:10.5px;font-weight:700;
+  letter-spacing:1.15px;text-transform:uppercase;margin-bottom:9px;
+}
+.dashboard-welcome h2{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-1px;color:#172033;margin-bottom:7px}
+.dashboard-welcome p{font-size:13px;color:#778196;max-width:620px}
+.welcome-mark{
+  display:flex;align-items:center;justify-content:center;flex:0 0 92px;height:92px;
+  border-radius:22px;background:linear-gradient(135deg,#6975ed,#4d59cb);
+  color:#fff;font-family:var(--font-display);font-size:19px;font-weight:700;
+  letter-spacing:-.5px;box-shadow:0 10px 24px rgba(88,101,217,.2);
+}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.intranet-card{
+  min-height:174px;display:flex;flex-direction:column;align-items:flex-start;
+  padding:20px;background:#fff;border:1px solid #e5e9f1;border-radius:15px;
+  box-shadow:0 4px 16px rgba(25,35,60,.035);transition:transform .16s,border-color .16s,box-shadow .16s;
+  cursor:pointer;text-align:left;
+}
+.intranet-card:hover,.intranet-card:focus-visible{
+  transform:translateY(-2px);border-color:#cfd5ff;box-shadow:0 8px 22px rgba(35,45,90,.08);outline:none;
+}
+.intranet-card h3{font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:-.3px;color:#172033;margin:0 0 7px}
+.intranet-card p{font-size:12.5px;line-height:1.55;color:#778196;margin-bottom:14px}
+.intranet-card .card-link{margin-top:auto;color:#4653c5;font-size:12px;font-weight:700}
+.dashboard-app-card{background:linear-gradient(145deg,#fff 0%,#f5f6ff 100%);border-color:#dfe3fb}
+.dashboard-news-panel{margin-top:0}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.app-tile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:170px;
+  padding:20px;background:#fff;border:1px solid #e5e9f1;border-radius:14px;
+  color:#172033;text-align:left;cursor:pointer;transition:all .16s ease;
+}
+.app-tile:hover{border-color:#cfd5ff;box-shadow:0 7px 20px rgba(35,45,90,.07);transform:translateY(-2px)}
+.app-icon{
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border-radius:12px;background:#eef0ff;color:#4653c5;font-size:13px;font-weight:800;
+}
+.app-tile strong{font-size:15px;font-weight:700}
+.app-tile small{font-size:12px;color:#778196}
+.app-open{margin-top:auto;font-size:12px;font-weight:700;color:#4653c5}
+.iam-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 18px}
+.iam-toolbar .field{flex:1;max-width:520px}
+.employee-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.employee-card{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:14px;
+  background:#fff;border:1px solid #e5e9f1;border-radius:12px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.employee-card:hover{border-color:#cfd5ff;box-shadow:0 5px 16px rgba(35,45,90,.05)}
+.employee-avatar{
+  display:flex;align-items:center;justify-content:center;flex:0 0 42px;height:42px;
+  border-radius:12px;background:#eef0ff;color:#4653c5;font-size:12px;font-weight:800;
+}
+.employee-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.employee-info strong{font-size:13px;color:#172033;font-weight:700;overflow-wrap:anywhere}
+.employee-info span{font-size:11.5px;color:#8791a4;overflow-wrap:anywhere}
+.employee-role{
+  flex:0 0 auto;padding:4px 8px;border-radius:7px;background:#f1f3ff;
+  color:#4653c5;font-size:10px;font-weight:700;white-space:nowrap;
+}
+.helpdesk-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:980px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .dashboard-welcome{align-items:flex-start;padding:20px;gap:12px}
+  .welcome-mark{flex-basis:58px;height:58px;border-radius:15px;font-size:13px}
+  .dashboard-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .intranet-card{min-height:160px;padding:15px}
+  .iam-toolbar{align-items:stretch;flex-direction:column}
+  .iam-toolbar .field{max-width:none}
+  .employee-directory{grid-template-columns:1fr}
+  .employee-role{font-size:9px}
+  .helpdesk-actions{justify-content:flex-start}
+}
+@media(max-width:420px){.dashboard-grid{grid-template-columns:1fr}.dashboard-welcome{display:block}.welcome-mark{display:none}}
+
+
+/* Dashboard-Rücknavigation */
+.dashboard-back-wrap{margin:0 0 16px;display:flex;align-items:center}
+.dashboard-back-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:10px;font-weight:600}
+.dashboard-back-btn span{font-size:20px;line-height:1}
+.dashboard-back-btn:hover{transform:translateX(-2px)}
 </style>
 </head>
 <body>
@@ -425,25 +518,69 @@ header .brand-logo{width:126px;}
   </div>
 </header>
 
-<nav>
-  <button class="tab-btn active" data-view="diagnose">🖥️ Systemdiagnose</button>
-  <button class="tab-btn" data-view="ticket">✉️ Ticket erstellen</button>
-  <button class="tab-btn" data-view="tickets">📋 Meine Tickets <span class="count" id="ticketCount">0</span></button>
-  <button class="tab-btn" data-view="news">📰 News</button>
-  <button class="tab-btn" data-view="admin" id="adminTab" style="display:none;">⚙️ Admin</button>
-</nav>
 
 <main>
+  <div class="dashboard-back-wrap" id="dashboardBackWrap" style="display:none;">
+    <button class="btn secondary dashboard-back-btn" type="button" onclick="showView('dashboard')" aria-label="Zurück zum Dashboard">
+      <span aria-hidden="true">←</span> Zurück zum Dashboard
+    </button>
+  </div>
 
-  <!-- DIAGNOSE -->
-  <section class="view active" id="view-diagnose">
+  <!-- INTRANET DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="dashboard-welcome">
+      <div><div class="eyebrow">BYOD STUDIOS · INTERNES PORTAL</div>
+        <h2 id="dashboardGreeting">Hallo Vorname Nachname</h2>
+        <p>Willkommen im BYOD Studios Intranet. Hier finden Sie Ihre Anwendungen und interne Informationen.</p>
+      </div>
+      <div class="welcome-mark">BYOD</div>
+    </div>
+    <div class="dashboard-grid">
+      <article class="intranet-card dashboard-app-card" role="button" tabindex="0" onclick="showView('apps')">
+        <span class="card-kicker">ARBEITSPLATZ</span><h3>Ihre Apps</h3><p>Öffnen Sie Ihre zentralen Arbeitsanwendungen.</p><span class="card-link">Apps anzeigen →</span>
+      </article>
+      <article class="intranet-card" role="button" tabindex="0" onclick="showView('iam')">
+        <span class="card-kicker">ORGANISATION</span><h3>Mitarbeiterverzeichnis</h3><p>Finden Sie Kolleginnen und Kollegen bei BYOD Studios.</p><span class="card-link">Zum IAM →</span>
+      </article>
+      <article class="intranet-card" role="button" tabindex="0" onclick="showView('diagnose')">
+        <span class="card-kicker">IT-SUPPORT</span><h3>UserHelpDesk</h3><p>Systemdiagnose ausführen oder ein Support-Ticket erstellen.</p><span class="card-link">Support öffnen →</span>
+      </article>
+      <article class="intranet-card" role="button" tabindex="0" onclick="showView('news')">
+        <span class="card-kicker">UNTERNEHMEN</span><h3>Interne News</h3><p>Aktuelle Mitteilungen und Ankündigungen.</p><span class="card-link">News lesen →</span>
+      </article>
+      <article class="intranet-card dashboard-admin-card" id="dashboardAdminCard" role="button" tabindex="0" onclick="showView('admin')" style="display:none;">
+        <span class="card-kicker">VERWALTUNG</span><h3>Administration</h3><p>Mitarbeiterkonten und Intranet verwalten.</p><span class="card-link">Adminbereich öffnen →</span>
+      </article>
+    </div>
+    <div class="panel dashboard-news-panel"><div class="panel-head"><div><h2>Aktuelles</h2><p>Neuigkeiten aus dem Unternehmen</p></div><button class="btn secondary" onclick="showView('news')">Alle News ansehen</button></div><div id="dashboardNewsPreview" class="news-list">News werden geladen …</div></div>
+  </section>
+
+  <!-- APPS -->
+  <section class="view" id="view-apps">
+    <div class="panel"><div class="panel-head"><div><h2>Meine Apps</h2><p>Ihre Anwendungen und digitalen Arbeitswerkzeuge.</p></div></div>
+      <div class="apps-grid">
+        <button class="app-tile" type="button" onclick="showView('diagnose')"><span class="app-icon">UH</span><strong>UserHelpDesk</strong><small>IT-Support · Systemdiagnose · Tickets</small><span class="app-open">Anwendung öffnen →</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IAM / MITARBEITERVERZEICHNIS -->
+  <section class="view" id="view-iam">
+    <div class="panel"><div class="panel-head"><div><h2>IAM · Mitarbeiterverzeichnis</h2><p>Identity and Access Management – Mitarbeiterübersicht von BYOD Studios.</p></div><button class="btn secondary" onclick="loadEmployeeDirectory()">Aktualisieren</button></div>
+      <div class="iam-toolbar"><div class="field"><label for="iamSearch">Mitarbeiter suchen</label><input id="iamSearch" type="search" placeholder="Name oder E-Mail-Adresse" oninput="filterEmployeeDirectory()"></div><div id="iamAdminAction"></div></div>
+      <div id="employeeDirectory" class="employee-directory"><p class="tmeta">Mitarbeiterverzeichnis wird geladen …</p></div>
+    </div>
+  </section>
+
+  <!-- USERHELPDESK: DIAGNOSE, TICKETS -->
+  <section class="view" id="view-diagnose">
     <div class="panel">
       <div class="panel-head">
         <div>
           <h2>Systemdiagnose</h2>
           <p>Live ausgelesene Geräteinformationen dieses Computers — wird automatisch an jedes Ticket angehängt.</p>
         </div>
-        <button class="btn secondary" onclick="runDiagnostics(true)">↻ Erneut scannen</button>
+        <div class="helpdesk-actions"><button class="btn secondary" onclick="showView('ticket')">Ticket erstellen</button><button class="btn secondary" onclick="showView('tickets')">Meine Tickets <span id="ticketCount" class="count">0</span></button><button class="btn secondary" onclick="runDiagnostics(true)">Erneut scannen</button></div>
       </div>
       <div class="terminal">
         <div class="terminal-bar">
@@ -706,11 +843,13 @@ header .brand-logo{width:126px;}
     showAuthBox('login');
     startSessionTimer();
     $('userName').textContent = session.display_name + (session.is_admin ? ' (Admin)' : '');
-    $('adminTab').style.display = session.is_admin ? 'flex' : 'none';
+    $('dashboardGreeting').textContent = 'Hallo ' + session.display_name;
+    $('dashboardAdminCard').style.display = session.is_admin ? '' : 'none';
     $('f_name').value = session.display_name;
     $('f_email').value = session.email;
-    showView('diagnose');
-    runDiagnostics();
+    showView('dashboard');
+    loadDashboardNews();
+    loadEmployeeDirectory();
     loadFooterVersion();
     refreshTicketCount();
   }
@@ -836,16 +975,16 @@ header .brand-logo{width:126px;}
   /* ---------- VIEW SWITCHING ---------- */
   function showView(name){
     if(name === 'admin' && !(session && session.is_admin)) return;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    const navBtn = document.querySelector(`.tab-btn[data-view="${name}"]`);
-    if(navBtn) navBtn.classList.add('active');
     $('view-' + name).classList.add('active');
+    const backWrap = $('dashboardBackWrap');
+    if(backWrap) backWrap.style.display = name === 'dashboard' ? 'none' : 'block';
+    if(name === 'diagnose') runDiagnostics();
     if(name === 'tickets') renderTicketsList();
     if(name === 'news') loadNews();
+    if(name === 'iam') loadEmployeeDirectory();
     if(name === 'admin') adminRefresh();
   }
-  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
 
   /* ---------- SYSTEM DIAGNOSTICS ---------- */
   let systemInfo = {};
@@ -1069,6 +1208,41 @@ header .brand-logo{width:126px;}
     return Array.from(arr, n => chars[n % chars.length]).join('');
   }
 
+  /* ---------- IAM / MITARBEITERVERZEICHNIS ---------- */
+  let employeeDirectory = [];
+  async function loadEmployeeDirectory(){
+    const target = $('employeeDirectory');
+    if(!target) return;
+    target.innerHTML = '<p class="tmeta">Lade Mitarbeiterverzeichnis …</p>';
+    $('iamAdminAction').innerHTML = session && session.is_admin ? '<button class="btn" onclick="showView(&quot;admin&quot;)">Mitarbeiter verwalten</button>' : '';
+    try{
+      // Diese sichere, nur lesende RPC-Funktion muss serverseitig für angemeldete Nutzer freigegeben sein.
+      // Erwartete Felder: id, display_name, email, is_admin.
+      const rows = await api('employee_directory_list');
+      employeeDirectory = Array.isArray(rows) ? rows : [];
+      renderEmployeeDirectory(employeeDirectory);
+    }catch(err){
+      target.innerHTML = '<div class="empty-state"><p>Das Mitarbeiterverzeichnis ist noch nicht mit dem Backend verbunden. Bitte die RPC-Funktion employee_directory_list in Supabase bereitstellen.</p></div>';
+    }
+  }
+  function renderEmployeeDirectory(rows){
+    const target = $('employeeDirectory');
+    if(!rows.length){ target.innerHTML = '<div class="empty-state"><p>Keine Mitarbeiter gefunden.</p></div>'; return; }
+    target.innerHTML = rows.map(u => `<article class="employee-card"><div class="employee-avatar">${escapeHtml((u.display_name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div class="employee-info"><strong>${escapeHtml(u.display_name||'Unbekannt')}</strong><span>${escapeHtml(u.email||'')}</span></div><span class="employee-role">${u.is_admin ? 'Administrator' : 'Mitarbeiter'}</span></article>`).join('');
+  }
+  function filterEmployeeDirectory(){
+    const q = ($('iamSearch').value||'').trim().toLowerCase();
+    renderEmployeeDirectory(employeeDirectory.filter(u => `${u.display_name||''} ${u.email||''}`.toLowerCase().includes(q)));
+  }
+
+  async function loadDashboardNews(){
+    const target = $('dashboardNewsPreview'); if(!target) return;
+    try{
+      const rows = await api('news_list');
+      target.innerHTML = rows && rows.length ? rows.slice(0,3).map(n=>`<article class="news-card"><h3>${escapeHtml(n.title)}</h3><div class="news-meta">${escapeHtml(formatNewsDate(n.published_at || n.created_at))}</div><div class="news-content">${escapeHtml(n.content)}</div></article>`).join('') : '<p class="tmeta">Derzeit gibt es keine News.</p>';
+    }catch(e){ target.innerHTML = '<p class="tmeta">News konnten nicht geladen werden.</p>'; }
+  }
+
   async function adminRefresh(){
     if(!(session && session.is_admin)) return;
     try{
@@ -1077,6 +1251,7 @@ header .brand-logo{width:126px;}
       ]);
       adminUsers = users || [];
       renderAdminUsers(adminUsers);
+      if($('view-iam') && $('view-iam').classList.contains('active')) { employeeDirectory = adminUsers; renderEmployeeDirectory(employeeDirectory); }
       renderAdminTickets(tickets);
       await adminLoadNews();
       if(version && version.data) $('versionInput').value = version.data;
