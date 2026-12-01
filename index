@@ -799,8 +799,6 @@ BYOD Studios</textarea>
   const EMAILJS_SERVICE_ID = 'service_udbqq4c';
   const EMAILJS_ADMIN_TEMPLATE_ID = 'template_1hjohiq';
   const EMAILJS_CUSTOMER_TEMPLATE_ID = 'template_k4f70xs';
-  // In EmailJS ein separates Template mit den unten dokumentierten Variablen anlegen.
-  const EMAILJS_NEW_USER_TEMPLATE_ID = 'HIER_NEUE_EMAILJS_TEMPLATE_ID_EINTRAGEN';
   emailjs.init({ publicKey: 'n5QGmtP6zsx0JNJuC' });
 
   const TOKEN_KEY = 'byod_token';
@@ -1299,48 +1297,74 @@ BYOD Studios</textarea>
 
   $('newUserForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const st = $('nuStatus'); st.className = 'form-status'; st.textContent = 'Lege an …';
+
+    const st = $('nuStatus');
+    st.className = 'form-status';
+    st.textContent = 'Lege Benutzer an und versende E-Mail …';
     $('nuBtn').disabled = true;
-    const email = $('nu_email').value.trim(), pw = $('nu_pw').value;
-    try{
-      const displayName = $('nu_name').value.trim();
+
+    const email = $('nu_email').value.trim().toLowerCase();
+    const pw = $('nu_pw').value;
+    const displayName = $('nu_name').value.trim();
+
+    try {
+      // Benutzer weiterhin über die bestehende BYOD-Admin-RPC anlegen.
       await api('admin_create_user', {
-        p_email: email, p_name: displayName, p_password: pw, p_is_admin: $('nu_admin').checked
+        p_email: email,
+        p_name: displayName,
+        p_password: pw,
+        p_is_admin: $('nu_admin').checked
       });
 
-      // Die Zugangsdaten werden erst nach erfolgreicher Benutzeranlage per EmailJS versendet.
-      const fillMailText = (template) => template
+      // Editierbare Nachricht mit den Benutzerdaten befüllen.
+      const emailMessage = $('nu_mail_message').value
         .replaceAll('{name}', displayName)
-        .replaceAll('{username}', email.toLowerCase())
+        .replaceAll('{username}', email)
         .replaceAll('{password}', pw);
 
-      if (EMAILJS_NEW_USER_TEMPLATE_ID === 'HIER_NEUE_EMAILJS_TEMPLATE_ID_EINTRAGEN') {
-        st.className = 'form-status err';
-        st.textContent = 'Benutzer angelegt, aber E-Mail noch nicht versendet: Bitte zuerst die neue EmailJS-Template-ID konfigurieren.';
-      } else {
-        try {
-          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_NEW_USER_TEMPLATE_ID, {
-            to_email: email.toLowerCase(),
+      // Versand über die Supabase Edge Function; der Brevo-Schlüssel bleibt serverseitig.
+      const { data: mailResult, error: mailError } = await db.functions.invoke(
+        'send-user-welcome-email',
+        {
+          body: {
+            p_token: session && session.token,
+            to_email: email,
             to_name: displayName,
-            username: email.toLowerCase(),
-            password: pw,
             email_subject: $('nu_mail_subject').value.trim(),
-            email_message: fillMailText($('nu_mail_message').value)
-          });
-          st.className = 'form-status ok';
-          st.textContent = '✓ Benutzer angelegt und Zugangsdaten-E-Mail versendet.';
-        } catch (mailErr) {
-          console.error('EmailJS Versandfehler:', mailErr);
-          st.className = 'form-status err';
-          st.textContent = 'Benutzer wurde angelegt, aber die E-Mail konnte nicht versendet werden. Bitte EmailJS-Konfiguration prüfen.';
+            email_message: emailMessage
+          }
         }
+      );
+
+      if (mailError) throw mailError;
+
+      if (!mailResult || mailResult.success !== true) {
+        throw new Error(
+          (mailResult && mailResult.error) || 'Brevo-Versand fehlgeschlagen.'
+        );
       }
+
+      st.className = 'form-status ok';
+      st.textContent =
+        '✓ Benutzer angelegt und Zugangsdaten-E-Mail über Brevo versendet.';
+
       $('newUserForm').reset();
       adminRefresh();
-    }catch(err){
+
+    } catch (err) {
+      console.error('Benutzeranlage-/Brevo-Fehler:', err);
       st.className = 'form-status err';
       st.textContent = '✗ ' + errText(err);
-    }finally{ $('nuBtn').disabled = false; }
+
+      if (String(err && err.message || '').toLowerCase().includes('brevo')) {
+        st.textContent +=
+          ' Das Benutzerkonto könnte bereits angelegt worden sein. ' +
+          'Bitte vor einem erneuten Versuch die Benutzerliste prüfen.';
+      }
+
+    } finally {
+      $('nuBtn').disabled = false;
+    }
   });
 
   async function adminResetPassword(id){
