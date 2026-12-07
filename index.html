@@ -451,9 +451,56 @@ header .brand-logo{width:126px;}
 .dashboard-back-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:10px;font-weight:600}
 .dashboard-back-btn span{font-size:20px;line-height:1}
 .dashboard-back-btn:hover{transform:translateX(-2px)}
+
+/* ---------- STARTBILDSCHIRM & KOMPATIBILITÄT ---------- */
+#startupOverlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse 700px 420px at 50% 0%,rgba(88,101,217,.12),transparent 70%),#f4f6fb;color:#172033}
+.startup-card{width:min(100%,520px);padding:34px;background:#fff;border:1px solid #e5e9f1;border-radius:22px;box-shadow:0 24px 70px rgba(29,42,75,.12);text-align:center}
+.startup-mark{width:54px;height:54px;margin:0 auto 18px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#6975ed,#4d59cb);color:#fff;font-weight:800;box-shadow:0 7px 18px rgba(88,101,217,.2)}
+.startup-card h2{font-size:20px;letter-spacing:-.5px;margin-bottom:8px}.startup-card>p{font-size:13px;color:#778196}
+.startup-spinner{width:28px;height:28px;margin:20px auto;border:3px solid #e8eaff;border-top-color:#5865d9;border-radius:50%;animation:startupSpin .8s linear infinite}
+@keyframes startupSpin{to{transform:rotate(360deg)}}
+#startupChecks{margin-top:18px;text-align:left;display:grid;gap:7px;font-size:12px;color:#667085}
+.startup-check{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;background:#f8f9fc}
+.startup-check strong{font-size:11px}.startup-check.ok strong{color:#16845b}.startup-check.warn strong{color:#b7791f}.startup-check.fail strong{color:#d14343}
+#startupStatus{margin-top:14px;font-size:12px;color:#667085}
+#compatNotice{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.58)}
+.compat-notice-card{width:min(100%,480px);padding:26px;background:#fff;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.24);color:#172033}
+.compat-notice-card h2{font-size:19px;margin:0 0 10px}.compat-notice-card p{font-size:13px;color:#667085;line-height:1.6;margin:0 0 14px}
+#compatNoticeItems{display:grid;gap:8px;margin:0 0 20px}.compat-notice-item{padding:10px 12px;border-radius:9px;background:#fff8e8;color:#8a5a12;font-size:12px;line-height:1.5}
+#compatNoticeContinue{width:100%;border:0;border-radius:10px;padding:12px 16px;background:#5865d9;color:#fff;font-weight:700;cursor:pointer}#compatNoticeContinue:hover{background:#4653c5}
+#mainNav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:16px clamp(16px,3vw,36px) 0;max-width:1512px;width:100%;margin:0 auto}
+#mainNav .tab-btn{border:1px solid transparent;border-radius:10px;color:#667085;background:transparent;padding:10px 15px;font-weight:600;transition:all .18s ease}
+#mainNav .tab-btn:hover{background:#fff;border-color:#e5e9f1;color:#3b4660}
+#mainNav .tab-btn.active{background:#fff;color:#4653c5;border-color:#e0e4ff;box-shadow:0 3px 10px rgba(31,41,75,.06)}
+.handbook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.handbook-step{padding:18px;border:1px solid #e5e9f1;border-radius:13px;background:#fff}
+.handbook-step h3{font-size:14px;color:#27334a;margin-bottom:7px}.handbook-step p,.handbook-step li{font-size:12.5px;color:#667085;line-height:1.7}.handbook-step ul{padding-left:18px;margin-top:6px}
+@media(max-width:720px){#mainNav{padding:12px 14px 0;gap:6px}#mainNav .tab-btn{padding:9px 11px;font-size:12px}.handbook-grid{grid-template-columns:1fr}.startup-card{padding:25px}}
+
 </style>
 </head>
 <body>
+
+<!-- STARTPRÜFUNG: wird bei jedem Seitenstart vor dem Login ausgeführt -->
+<div id="startupOverlay" role="status" aria-live="polite">
+  <div class="startup-card">
+    <div class="startup-mark">BYOD</div>
+    <h2 id="startupTitle">BYOD Studios Intranet wird geladen...</h2>
+    <p id="startupDescription">Bitte warten Sie, während das Intranet vorbereitet wird.</p>
+    <div class="startup-spinner" aria-hidden="true"></div>
+    <div id="startupChecks" style="display:none"></div>
+    <div id="startupStatus">Intranet wird gestartet …</div>
+  </div>
+</div>
+
+<div id="compatNotice" role="dialog" aria-modal="true" aria-labelledby="compatNoticeTitle">
+  <div class="compat-notice-card">
+    <h2 id="compatNoticeTitle">Systemprüfung – Hinweise</h2>
+    <p>Bei der Systemkompatibilitätsprüfung wurden Hinweise festgestellt. Bitte lesen Sie diese, bevor Sie fortfahren.</p>
+    <div id="compatNoticeItems"></div>
+    <button id="compatNoticeContinue" type="button">Gelesen - weiter</button>
+  </div>
+</div>
 
 <!-- ================= LOGIN / PASSWORT ÄNDERN ================= -->
 <div id="authOverlay">
@@ -518,6 +565,15 @@ header .brand-logo{width:126px;}
   </div>
 </header>
 
+<nav id="mainNav" aria-label="Hauptnavigation">
+  <button class="tab-btn active" type="button" data-view="dashboard" onclick="showView('dashboard')">⌂ Dashboard</button>
+  <button class="tab-btn" type="button" data-view="apps" onclick="showView('apps')">▦ Apps</button>
+  <button class="tab-btn" type="button" data-view="iam" onclick="showView('iam')">♙ Mitarbeiter</button>
+  <button class="tab-btn" type="button" data-view="diagnose" onclick="showView('diagnose')">⌁ UserHelpDesk</button>
+  <button class="tab-btn" type="button" data-view="news" onclick="showView('news')">▤ News</button>
+  <button class="tab-btn" type="button" data-view="handbook" onclick="showView('handbook')">ⓘ Handbuch</button>
+  <button class="tab-btn" id="adminNavBtn" type="button" data-view="admin" onclick="showView('admin')" style="display:none">⚙ Administration</button>
+</nav>
 
 <main>
   <div class="dashboard-back-wrap" id="dashboardBackWrap" style="display:none;">
@@ -680,6 +736,25 @@ header .brand-logo{width:126px;}
       <div class="panel-head"><div><h2>News</h2><p>Aktuelle Informationen und Ankündigungen von BYOD Studios.</p></div>
         <button class="btn secondary" onclick="loadNews()">↻ Aktualisieren</button></div>
       <div id="newsList" class="news-list"><p class="tmeta">News werden geladen …</p></div>
+    </div>
+  </section>
+
+  <!-- HANDBUCH -->
+  <section class="view" id="view-handbook">
+    <div class="panel">
+      <div class="panel-head"><div><h2>BYOD Studios Intranet – Handbuch</h2><p>Kurzanleitung zu den wichtigsten Bereichen und Funktionen.</p></div></div>
+      <div class="handbook-grid">
+        <article class="handbook-step"><h3>1. Anmeldung und Abmeldung</h3><p>Nach dem Startbildschirm und der Systemprüfung erscheint die Anmeldemaske. Melde dich mit deiner geschäftlichen E-Mail-Adresse und deinem Passwort an. Über „Abmelden“ beendest du die Sitzung. Aus Sicherheitsgründen läuft sie nach fünf Minuten automatisch ab.</p></article>
+        <article class="handbook-step"><h3>2. Dashboard</h3><p>Das Dashboard ist die Startseite nach erfolgreicher Anmeldung. Von hier gelangst du zu Apps, Mitarbeiterverzeichnis, UserHelpDesk und internen News. Die Administration ist nur für Admin-Konten sichtbar.</p></article>
+        <article class="handbook-step"><h3>3. Apps</h3><p>Unter „Apps“ findest du die im Intranet bereitgestellten Anwendungen. Wähle eine Anwendung über ihre Kachel aus, um sie zu öffnen.</p></article>
+        <article class="handbook-step"><h3>4. Mitarbeiterverzeichnis (IAM)</h3><p>Im Mitarbeiterverzeichnis kannst du Kolleginnen und Kollegen suchen. Nutze das Suchfeld für Namen oder E-Mail-Adressen und „Aktualisieren“, um die Liste neu zu laden.</p></article>
+        <article class="handbook-step"><h3>5. UserHelpDesk und Tickets</h3><p>Die Systemdiagnose zeigt technische Informationen deines Geräts. Bei Problemen kannst du ein Ticket erstellen:</p><ul><li>Name und E-Mail-Adresse prüfen</li><li>Kategorie und Priorität auswählen</li><li>Betreff und Problembeschreibung eingeben</li><li>„Ticket senden“ auswählen</li></ul><p>Die verfügbaren Systemdiagnosedaten werden dem Ticket automatisch beigefügt.</p></article>
+        <article class="handbook-step"><h3>6. Meine Tickets</h3><p>Hier siehst du deine Support-Anfragen und deren Bearbeitungsstand. Die Ticketübersicht ist deinem Benutzerkonto zugeordnet.</p></article>
+        <article class="handbook-step"><h3>7. News</h3><p>Im Bereich „News“ findest du interne Informationen und Ankündigungen. Über „Aktualisieren“ kannst du die neuesten Meldungen abrufen.</p></article>
+        <article class="handbook-step"><h3>8. Administration</h3><p>Admin-Konten können Benutzerkonten verwalten, News pflegen, die Versionsnummer ändern und Tickets bearbeiten. Änderungen wirken sich unmittelbar auf das Intranet aus. Gib Zugangsdaten niemals weiter.</p></article>
+        <article class="handbook-step"><h3>9. Startprüfung und Kompatibilität</h3><p>Bei jedem Seitenstart prüft das Intranet grundlegende Browser- und Geräteeigenschaften, darunter JavaScript, Cookies, lokalen Speicher, Internetstatus und benötigte Browserfunktionen. Hinweise bedeuten nicht automatisch, dass die Anmeldung blockiert wird.</p></article>
+        <article class="handbook-step"><h3>10. Hilfe bei Problemen</h3><p>Wenn eine Funktion nicht reagiert, lade die Seite neu und prüfe deine Internetverbindung. Bei anhaltenden Problemen öffne den UserHelpDesk und erstelle ein Ticket mit einer möglichst genauen Beschreibung.</p></article>
+      </div>
     </div>
   </section>
 
@@ -867,6 +942,7 @@ BYOD Studios</textarea>
     $('userName').textContent = session.display_name + (session.is_admin ? ' (Admin)' : '');
     $('dashboardGreeting').textContent = 'Hallo ' + session.display_name;
     $('dashboardAdminCard').style.display = session.is_admin ? '' : 'none';
+    $('adminNavBtn').style.display = session.is_admin ? '' : 'none';
     $('f_name').value = session.display_name;
     $('f_email').value = session.email;
     showView('dashboard');
@@ -997,8 +1073,11 @@ BYOD Studios</textarea>
   /* ---------- VIEW SWITCHING ---------- */
   function showView(name){
     if(name === 'admin' && !(session && session.is_admin)) return;
+    const targetView = $('view-' + name);
+    if(!targetView) return;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    $('view-' + name).classList.add('active');
+    targetView.classList.add('active');
+    document.querySelectorAll('#mainNav .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
     const backWrap = $('dashboardBackWrap');
     if(backWrap) backWrap.style.display = name === 'dashboard' ? 'none' : 'block';
     if(name === 'diagnose') runDiagnostics();
@@ -1510,10 +1589,60 @@ Louis vom BYODUserHelpDesk`;
     }
   });
 
+  /* ---------- STARTPRÜFUNG: läuft bei jedem Seitenaufruf vor der Anmeldung ---------- */
+  async function runStartupCompatibilityCheck(){
+    const overlay = $('startupOverlay');
+    const title = $('startupTitle');
+    const description = $('startupDescription');
+    const status = $('startupStatus');
+
+    // Phase 1: eigenständiger Ladebildschirm, mindestens 3,5 Sekunden sichtbar.
+    await new Promise(resolve => setTimeout(resolve, 3500));
+
+    // Phase 2: erst danach beginnt sichtbar getrennt die Systemprüfung.
+    title.textContent = 'Systemkompatibilitätsprüfung';
+    description.textContent = 'Ihr Gerät und Browser werden auf die benötigten Funktionen überprüft.';
+    status.textContent = 'Kompatibilität wird geprüft …';
+    $('startupChecks').style.display = 'grid';
+
+    const checks = [];
+    const add = (name, ok, detail, warning=false) => checks.push({name,ok,detail,warning});
+    add('JavaScript', true, 'Aktiv');
+    add('Browser-Funktionen', !!(window.fetch && window.Promise && document.querySelector), 'Moderne Browser-APIs ' + (window.fetch && window.Promise ? 'verfügbar' : 'teilweise nicht verfügbar'), !(window.fetch && window.Promise));
+    add('Supabase-Bibliothek', !!(window.supabase && window.supabase.createClient), window.supabase ? 'Geladen' : 'Nicht geladen', !window.supabase);
+    add('Cookies', navigator.cookieEnabled, navigator.cookieEnabled ? 'Aktiviert' : 'Deaktiviert', !navigator.cookieEnabled);
+    let storageOK = false;
+    try{ const key='byod_compat_test'; localStorage.setItem(key,'1'); localStorage.removeItem(key); storageOK=true; }catch(e){}
+    add('Lokaler Speicher', storageOK, storageOK ? 'Verfügbar' : 'Gesperrt oder nicht verfügbar', !storageOK);
+    add('Internetverbindung', navigator.onLine, navigator.onLine ? 'Browser meldet online' : 'Browser meldet offline', !navigator.onLine);
+    add('Bildschirmdarstellung', !!(screen && screen.width && screen.height), screen && screen.width ? `${screen.width} × ${screen.height} px` : 'Nicht ermittelbar', !(screen && screen.width));
+    add('Verschlüsselte Verbindung', location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1', location.protocol === 'https:' ? 'HTTPS aktiv' : 'Keine HTTPS-Verbindung erkannt', !(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'));
+    const root=$('startupChecks');
+    root.innerHTML=checks.map(c=>`<div class="startup-check ${c.ok?'ok':(c.warning?'warn':'fail')}"><span>${escapeHtml(c.name)} – ${escapeHtml(c.detail)}</span><strong>${c.ok?'OK':(c.warning?'HINWEIS':'FEHLER')}</strong></div>`).join('');
+    const warnings=checks.filter(c=>!c.ok).length;
+    status.textContent=warnings ? `${warnings} Hinweis(e) erkannt. Bitte lesen Sie die Hinweise im Pop-up.` : 'Alle Kompatibilitätsprüfungen erfolgreich.';
+    if(warnings){
+      const notice=$('compatNotice');
+      $('compatNoticeItems').innerHTML=checks.filter(c=>!c.ok).map(c=>`<div class="compat-notice-item"><strong>${escapeHtml(c.name)}:</strong> ${escapeHtml(c.detail)}</div>`).join('');
+      notice.style.display='flex';
+      await new Promise(resolve=>{
+        const button=$('compatNoticeContinue');
+        const finish=()=>{button.removeEventListener('click',finish);notice.style.display='none';resolve();};
+        button.addEventListener('click',finish);
+        button.focus();
+      });
+    }else{
+      // Ohne Hinweise bleibt das erfolgreiche Prüfergebnis kurz sichtbar.
+      await new Promise(resolve=>setTimeout(resolve,2500));
+    }
+    overlay.style.display='none';
+  }
+
   /* ---------- START: Nach jedem Neuladen erneut anmelden ---------- */
   (async function init(){
-    const t = localStorage.getItem(TOKEN_KEY);
-    localStorage.removeItem(TOKEN_KEY);
+    await runStartupCompatibilityCheck();
+    let t = null;
+    try{ t = localStorage.getItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); }catch(e){ /* Anmeldung bleibt auch ohne lokalen Speicher möglich */ }
     if(t){
       try{
         await db.rpc('app_logout', { p_token: t });
