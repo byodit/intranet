@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://www.google.com/recaptcha/api.js?hl=de" async defer></script>
 <style>
   :root{
     --bg:#0c0a08;--bg-elevated:#151210;--glass:rgba(255,255,255,0.035);--glass-strong:rgba(255,255,255,0.06);
@@ -926,6 +927,12 @@ main,.tx-bar,#mainNav{min-width:0}
   .intranet-card:hover,.app-tile:hover,.btn:hover{transform:none;box-shadow:none}
 }
 
+
+  /* Google reCAPTCHA – Login-Sicherheitsprüfung */
+  .recaptcha-wrap{display:flex;justify-content:center;max-width:100%;overflow:hidden;margin:16px 0 18px;}
+  .recaptcha-wrap .g-recaptcha{transform-origin:top center;}
+  @media(max-width:360px){.recaptcha-wrap .g-recaptcha{transform:scale(.88);margin:-4px 0;}}
+
 </style>
 </head>
 <body>
@@ -964,6 +971,9 @@ main,.tx-bar,#mainNav{min-width:0}
         <input type="email" id="l_email" required autocomplete="username"></div>
       <div class="field"><label for="l_pw">Passwort</label>
         <input type="password" id="l_pw" required autocomplete="current-password"></div>
+      <div class="recaptcha-wrap" aria-label="Sicherheitsprüfung">
+        <div class="g-recaptcha" data-sitekey="6LdlSUUuAAAAAEE25SQEX56Zu-jBHtvIpU06jCy6"></div>
+      </div>
       <button type="submit" class="btn" id="loginBtn">Anmelden</button>
       <div class="auth-msg" id="loginMsg"></div>
     </form>
@@ -1490,12 +1500,38 @@ BYOD Studios</textarea>
   /* ---------- LOGIN / LOGOUT ---------- */
   $('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = $('loginBtn'); btn.disabled = true;
+    const btn = $('loginBtn');
+    const recaptchaToken = (window.grecaptcha && window.grecaptcha.getResponse)
+      ? window.grecaptcha.getResponse()
+      : '';
+    if(!recaptchaToken){
+      $('loginMsg').className = 'auth-msg';
+      $('loginMsg').textContent = 'Bitte bestätige zuerst „Ich bin kein Roboter“.';
+      return;
+    }
+    btn.disabled = true;
     $('loginMsg').className = 'auth-msg'; $('loginMsg').textContent = 'Anmelden …';
     try{
       const pw = $('l_pw').value;
-      const { data, error } = await db.rpc('app_login', { p_email: $('l_email').value, p_password: pw });
-      if(error) throw error;
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/recaptcha-login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({
+          email: $('l_email').value,
+          password: pw,
+          recaptchaToken
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if(!response.ok) {
+        const err = new Error(data.message || 'Anmeldung fehlgeschlagen.');
+        err.code = data.error || 'login_failed';
+        throw err;
+      }
       if(data && data.error){ $('loginMsg').textContent = ERR[data.error] || 'Anmeldung fehlgeschlagen.'; return; }
       session = data;
       localStorage.setItem(TOKEN_KEY, session.token);
@@ -1504,8 +1540,17 @@ BYOD Studios</textarea>
       if(session.must_change_password) $('p_old').value = pw;
       $('l_pw').value = '';
     }catch(err){
-      $('loginMsg').textContent = errText(err);
-    }finally{ btn.disabled = false; }
+      $('loginMsg').textContent =
+        err.code === 'captcha_failed' ? 'Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuche es erneut.' :
+        err.code === 'captcha_unavailable' ? 'Die Sicherheitsprüfung ist gerade nicht erreichbar. Bitte versuche es später erneut.' :
+        err.code === 'login_not_configured' ? 'Die Login-Sicherheitsfunktion ist noch nicht vollständig eingerichtet.' :
+        errText(err);
+    }finally{
+      btn.disabled = false;
+      if(window.grecaptcha && window.grecaptcha.reset && !session){
+        window.grecaptcha.reset();
+      }
+    }
   });
 
   async function doLogout(msg, skipServer){
