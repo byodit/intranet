@@ -821,6 +821,111 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(7,155,208,.12)
 @media(max-width:560px){.employee-edit-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.employee-profile-dialog{padding:18px}.employee-profile-grid{grid-template-columns:1fr}}
 
+
+/* ===== Hochformat-Optimierung: Smartphones und schmale Tablets ===== */
+html{min-width:0;overflow-x:hidden}
+body,#app{min-width:0;width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.tab-btn,.priority-chip,.mini-btn,.del-btn{min-height:42px}
+input,select,textarea{font-size:16px!important;max-width:100%}
+main,.tx-bar,#mainNav{min-width:0}
+.panel,.panel-head,.dashboard-welcome,.news-card,.admin-section{min-width:0}
+.ticket-row,.admin-ticket-row,.user-row{min-width:0}
+.ticket-row>*,.admin-ticket-row>*,.user-row>*{min-width:0;overflow-wrap:anywhere}
+#mainNav{flex-wrap:wrap}
+@media (orientation:portrait) and (max-width:900px){
+  header{gap:12px;padding:14px 16px}
+  header .brand-logo{width:clamp(150px,48vw,220px);max-height:140px}
+  .header-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;align-items:stretch}
+  .header-right>*{min-width:0}
+  .session-timer,.user-chip{justify-content:center;min-height:44px}
+  .user-chip{padding:6px 8px;flex-wrap:wrap}
+  .helpdesk-pill{grid-column:1/-1;width:100%;align-items:center;text-align:center;padding:9px 12px}
+  .helpdesk-pill .line1{font-size:clamp(10px,2.8vw,12px);flex-wrap:wrap;justify-content:center}
+  #mainNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 12px 16px!important;padding:7px!important}
+  #mainNav .tab-btn{justify-content:center;text-align:center;padding:10px 7px!important;font-size:12px!important;min-width:0;line-height:1.3}
+  #mainNav .tab-btn:last-child:nth-child(odd){grid-column:1/-1}
+  main{padding:8px 12px calc(112px + env(safe-area-inset-bottom))!important}
+  .tx-bar{margin:10px 12px 0;padding:10px}
+  .tx-input-wrap{gap:7px;padding:8px;min-width:0}
+  .tx-input-wrap span{font-size:11px}
+  .tx-input-wrap input{min-width:0;width:100%;font-size:12px!important}
+  .panel{padding:16px!important;margin-bottom:12px}
+  .panel-head{align-items:flex-start;flex-direction:column;gap:10px}
+  .panel-head h2{font-size:19px}
+  .panel-head>.btn,.panel-head>button{width:100%}
+  .dashboard-welcome{padding:18px;gap:12px}
+  .dashboard-welcome h2{font-size:clamp(22px,6vw,29px);line-height:1.15}
+  .welcome-mark{flex-basis:54px;height:54px;font-size:11px}
+  .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .intranet-card{min-height:150px;padding:13px}
+  .intranet-card h3{font-size:15px}
+  .intranet-card p{font-size:12px}
+  .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .app-tile{min-height:155px;padding:14px;min-width:0}
+  .app-tile strong{font-size:13px;overflow-wrap:anywhere}
+  .app-tile small{overflow-wrap:anywhere}
+  .employee-directory{grid-template-columns:1fr}
+  .iam-toolbar{flex-direction:column;align-items:stretch}
+  .iam-toolbar .field{max-width:none;width:100%}
+  .helpdesk-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .helpdesk-actions .btn{width:100%;padding:10px 8px!important;font-size:12px!important}
+  .form-grid{grid-template-columns:1fr;gap:13px}
+  .field.full{grid-column:auto}
+  .form-actions{align-items:stretch;flex-direction:column}
+  .form-actions .btn{width:100%}
+  .priority-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .priority-chip{text-align:center}
+  .diag-row{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px;font-size:11px}
+  .terminal-body{padding:12px}
+  .ticket-row,.admin-ticket-row,.user-row{display:grid;grid-template-columns:1fr;gap:7px;padding:13px!important}
+  .ticket-row .badge,.admin-ticket-row .status-select{justify-self:start}
+  .admin-topbar,.version-box{align-items:stretch;flex-direction:column}
+  .version-box input{width:100%}
+  .pw-row{flex-wrap:wrap}
+  .pw-row input{width:100%;flex-basis:100%}
+  .news-admin-row{grid-template-columns:1fr;gap:8px}
+  .handbook-grid{grid-template-columns:1fr}
+  .admin-section{padding:14px!important;margin-bottom:14px}
+  .admin-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  footer{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:2px;font-size:10px}
+}
+@media (orientation:portrait) and (max-width:430px){
+  header{padding:12px}
+  header .brand-logo{width:165px;max-height:118px}
+  .header-right{grid-template-columns:1fr 1fr}
+  .session-timer{gap:5px;padding:7px}
+  .session-timer .timer-label{font-size:9px}
+  .session-timer .timer-value{font-size:12px}
+  .user-chip{font-size:11px;gap:5px}
+  .user-chip button{font-size:10px;padding:5px 7px}
+  #mainNav{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:8px!important;margin-right:8px!important}
+  #mainNav .tab-btn{font-size:11px!important;padding:9px 5px!important}
+  main{padding-left:9px!important;padding-right:9px!important}
+  .dashboard-grid,.apps-grid{grid-template-columns:1fr}
+  .intranet-card,.app-tile{min-height:0}
+  .welcome-mark{display:none}
+  .diag-row{grid-template-columns:1fr;gap:2px;padding:9px 0}
+  .diag-row .v{overflow-wrap:anywhere}
+  .tx-input-wrap{flex-wrap:wrap}
+  .tx-input-wrap span{width:100%}
+  .tx-input-wrap input{flex-basis:100%}
+  .auth-card{padding:22px!important}
+  .startup-card{padding:22px!important}
+  .dashboard-back-btn{width:100%;justify-content:center}
+}
+@media (max-width:360px){
+  .header-right{grid-template-columns:1fr}
+  .helpdesk-pill{grid-column:auto}
+  #mainNav{grid-template-columns:1fr 1fr}
+  .helpdesk-actions{grid-template-columns:1fr}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+@media (hover:none){
+  .intranet-card:hover,.app-tile:hover,.btn:hover{transform:none;box-shadow:none}
+}
+
 </style>
 </head>
 <body>
