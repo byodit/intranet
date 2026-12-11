@@ -1533,6 +1533,18 @@ BYOD Studios</textarea>
         throw err;
       }
       if(data && data.error){ $('loginMsg').textContent = ERR[data.error] || 'Anmeldung fehlgeschlagen.'; return; }
+      // Das bestehende BYOD-Token bleibt für die bisherigen RPCs erhalten.
+      // Zusätzlich wird die kurzlebige Supabase-Auth-Sitzung für RLS/Storage gesetzt.
+      if(data.supabase_session && data.supabase_session.access_token && data.supabase_session.refresh_token){
+        const { error: authSessionError } = await db.auth.setSession({
+          access_token: data.supabase_session.access_token,
+          refresh_token: data.supabase_session.refresh_token
+        });
+        if(authSessionError) throw authSessionError;
+        delete data.supabase_session;
+      } else {
+        throw new Error('Supabase-Sitzung konnte nicht eingerichtet werden.');
+      }
       session = data;
       localStorage.setItem(TOKEN_KEY, session.token);
       $('loginMsg').textContent = '';
@@ -1561,6 +1573,7 @@ BYOD Studios</textarea>
     session = null;
     localStorage.removeItem(TOKEN_KEY);
     if(t && !skipServer){ try{ await db.rpc('app_logout', { p_token: t }); }catch(e){} }
+    try{ await db.auth.signOut({ scope: 'local' }); }catch(e){}
     ['f_subject','f_message'].forEach(id => $(id).value = '');
     $('confirmationBox').style.display = 'none';
     $('adminTicketsList').innerHTML = ''; $('adminUsersList').innerHTML = '';
