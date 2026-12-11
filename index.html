@@ -1029,6 +1029,7 @@ main,.tx-bar,#mainNav{min-width:0}
   <button class="tab-btn" type="button" data-view="apps" onclick="showView('apps')">▦ Apps</button>
   <button class="tab-btn" type="button" data-view="iam" onclick="showView('iam')">♙ Mitarbeiter</button>
   <button class="tab-btn" type="button" data-view="diagnose" onclick="showView('diagnose')">⌁ UserHelpDesk</button>
+  <button class="tab-btn" type="button" data-view="fileserverbyod" onclick="showView('fileserverbyod')">▤ FileServerBYOD</button>
   <button class="tab-btn" type="button" data-view="news" onclick="showView('news')">▤ News</button>
   <button class="tab-btn" type="button" data-view="handbook" onclick="showView('handbook')">ⓘ Handbuch</button>
   <button class="tab-btn" id="adminNavBtn" type="button" data-view="admin" onclick="showView('admin')" style="display:none">⚙ Administration</button>
@@ -1075,6 +1076,23 @@ main,.tx-bar,#mainNav{min-width:0}
     <div class="panel"><div class="panel-head"><div><h2>Meine Apps</h2><p>Ihre Anwendungen und digitalen Arbeitswerkzeuge.</p></div></div>
       <div class="apps-grid">
         <button class="app-tile" type="button" onclick="showView('diagnose')"><span class="app-icon">UH</span><strong>UserHelpDesk</strong><small>IT-Support · Systemdiagnose · Tickets</small><span class="app-open">Anwendung öffnen →</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILESERVER BYOD (UI PLACEHOLDER – BACKEND FOLGT SPÄTER) -->
+  <section class="view" id="view-fileserverbyod">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>FileServerBYOD</h2>
+          <p>Zentrale Dateiablage für BYOD Studios.</p>
+        </div>
+      </div>
+      <div class="empty-state">
+        <div style="font-size:2rem;margin-bottom:10px;" aria-hidden="true">▤</div>
+        <h3>FileServerBYOD wird vorbereitet</h3>
+        <p>Die Oberfläche ist bereits im Intranet erreichbar. Ordner, Mitarbeiterfreigaben sowie Uploads und Downloads werden in einem späteren Schritt mit dem Backend verbunden.</p>
       </div>
     </div>
   </section>
