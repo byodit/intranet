@@ -940,6 +940,181 @@ main,.tx-bar,#mainNav{min-width:0}
   .recaptcha-wrap .g-recaptcha{transform-origin:top center;}
   @media(max-width:360px){.recaptcha-wrap .g-recaptcha{transform:scale(.88);margin:-4px 0;}}
 
+
+
+/* ==========================================================
+   BYOD STUDIOS – visueller Abgleich mit louisschwickert.onepage.me
+   Reines Design-Override: Markup, Abläufe und Funktionen bleiben erhalten.
+   ========================================================== */
+:root{
+  color-scheme:light;
+  --bg:#f5f8fc;
+  --bg-elevated:#ffffff;
+  --glass:rgba(255,255,255,.82);
+  --glass-strong:#ffffff;
+  --border:#e1e8f0;
+  --border-bright:#b9d8ef;
+  --gold:#1769aa;
+  --gold-bright:#0d5f9e;
+  --text:#14283d;
+  --text-muted:#53677b;
+  --text-dim:#75879a;
+  --danger:#c74450;
+  --success:#16845b;
+  --warn:#a96b12;
+  --radius:16px;
+  --font-display:'Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+html,body{background:#f5f8fc!important;color:#14283d!important}
+body{
+  font-family:Inter,system-ui,sans-serif!important;
+  line-height:1.6!important;
+  background:linear-gradient(180deg,#f9fbfd 0%,#f1f5fa 100%)!important;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(25,126,190,.18)!important;color:#14283d!important}
+/* Kopfbereich: klar, luftig und markenorientiert */
+header{
+  min-height:94px!important;padding:12px clamp(18px,4vw,56px)!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:22px!important;
+  background:rgba(255,255,255,.96)!important;
+  border:0!important;border-bottom:1px solid #e3eaf1!important;
+  box-shadow:0 5px 24px rgba(20,48,75,.045)!important;
+  backdrop-filter:blur(16px)!important;
+}
+header .brand{width:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}
+header .brand-logo{width:clamp(112px,12vw,158px)!important;height:auto!important;max-height:82px!important;object-fit:contain!important;margin:0!important;filter:none!important}
+.header-right{flex:1 1 auto!important;width:auto!important;justify-content:flex-end!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important}
+.user-chip,.session-timer,header .helpdesk-pill{
+  background:#f5f8fb!important;border:1px solid #e1e8ef!important;
+  border-radius:999px!important;box-shadow:none!important;color:#40566b!important;
+}
+.user-chip *,.session-timer *{color:#40566b!important}
+.user-chip button{background:#fff!important;border:1px solid #dce5ed!important;border-radius:999px!important;color:#3d566d!important}
+.user-chip button:hover{background:#edf6fc!important;border-color:#b9d8ef!important;color:#0d5f9e!important}
+.helpdesk-pill{border-radius:12px!important;padding:9px 14px!important}
+.helpdesk-pill .line1,.timer-value{color:#126aa8!important;font-weight:700!important}
+.helpdesk-pill .line2,.timer-label{color:#718397!important}
+/* Navigation: horizontale Leiste wie die Hauptnavigation der Website */
+#mainNav{
+  width:calc(100% - 48px)!important;max-width:1320px!important;
+  margin:16px auto 28px!important;padding:7px!important;
+  display:flex!important;justify-content:center!important;gap:5px!important;
+  background:#fff!important;border:1px solid #e2e9f0!important;border-radius:13px!important;
+  box-shadow:0 5px 18px rgba(20,48,75,.045)!important;
+}
+#mainNav .tab-btn{
+  padding:10px 16px!important;border:1px solid transparent!important;
+  border-radius:9px!important;background:transparent!important;
+  color:#53677b!important;font-size:13px!important;font-weight:600!important;
+  white-space:nowrap!important;box-shadow:none!important;
+}
+#mainNav .tab-btn:hover{background:#f0f7fc!important;color:#125f98!important;border-color:#e1edf5!important}
+#mainNav .tab-btn.active{
+  color:#0d5f9e!important;background:#eaf4fb!important;
+  border-color:#cfe3f1!important;box-shadow:none!important;
+}
+#mainNav .tab-btn.active:after{display:none!important}
+#mainNav .tab-btn .count{background:#dceefa!important;color:#145f94!important}
+/* Hauptlayout und Flächen */
+main{max-width:1320px!important;padding:10px clamp(16px,3vw,34px) 112px!important}
+.panel,.admin-section,.handbook-step,.version-box,.news-card,.ticket-row,.admin-ticket-row,.user-row,.intranet-card,.app-tile{
+  background:#fff!important;color:#14283d!important;
+  border:1px solid #e1e8f0!important;border-radius:15px!important;
+  box-shadow:0 5px 22px rgba(20,48,75,.045)!important;
+}
+.panel{padding:clamp(20px,2.6vw,32px)!important;margin-bottom:18px!important}
+.panel-head h2,.panel-head h3,h1,h2,h3,h4,h5,h6{color:#14283d!important;letter-spacing:-.035em!important}
+.panel-head h2{font-size:clamp(21px,2vw,25px)!important;font-weight:700!important}
+.panel-head p,p,li,.handbook-step p,.handbook-step li,.tmeta,.field label,.field>label{color:#53677b!important}
+.eyebrow,.card-kicker{color:#176eaa!important;letter-spacing:.11em!important;font-weight:750!important}
+/* Begrüßung und Dashboard */
+.dashboard-welcome{
+  background:linear-gradient(115deg,#fff 0%,#eef6fc 100%)!important;
+  border:1px solid #dce9f2!important;border-radius:18px!important;
+  box-shadow:0 6px 24px rgba(20,48,75,.04)!important;
+  padding:clamp(24px,3.2vw,38px)!important;
+}
+.dashboard-welcome h2{color:#14283d!important;font-size:clamp(25px,3vw,34px)!important;letter-spacing:-.045em!important}
+.dashboard-welcome p{color:#5d7185!important}
+.welcome-mark,.brand-mark,.app-icon,.employee-avatar{
+  background:linear-gradient(135deg,#237fba,#125b96)!important;color:#fff!important;
+  box-shadow:0 8px 20px rgba(18,95,152,.16)!important;
+}
+.intranet-card,.app-tile{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.intranet-card:hover,.app-tile:hover,.news-card:hover,.handbook-step:hover{
+  transform:translateY(-3px)!important;border-color:#b7d5e9!important;
+  box-shadow:0 10px 26px rgba(18,95,152,.09)!important;
+}
+.intranet-card h3,.app-tile strong{color:#14283d!important}
+.intranet-card p,.app-tile small{color:#617589!important}
+.card-link,.app-open,.link-btn{color:#126aa8!important}
+/* Buttons und Interaktion */
+.btn,button.btn,#compatNoticeContinue{
+  background:linear-gradient(135deg,#237fba,#125f9b)!important;
+  color:#fff!important;border:1px solid #125f9b!important;
+  border-radius:9px!important;font-weight:650!important;
+  box-shadow:0 4px 11px rgba(18,95,152,.13)!important;
+}
+.btn:hover,button.btn:hover,#compatNoticeContinue:hover{
+  background:linear-gradient(135deg,#176da8,#0d4f83)!important;
+  box-shadow:0 7px 17px rgba(18,95,152,.18)!important;
+}
+.btn.secondary{background:#fff!important;color:#24516f!important;border:1px solid #cbdce8!important;box-shadow:none!important}
+.btn.secondary:hover{background:#f0f7fc!important;border-color:#a9cce2!important;color:#0d5f9e!important}
+.mini-btn{background:#edf6fb!important;color:#145f94!important;border:1px solid #d1e5f1!important}
+.del-btn{background:#fff1f2!important;color:#b42332!important;border:1px solid #f0cbd0!important}
+/* Formulare */
+input,select,textarea,.field input,.field select,.field textarea,.tx-input-wrap input{
+  background:#fff!important;color:#14283d!important;border:1px solid #cfdbe5!important;
+  border-radius:9px!important;box-shadow:none!important;caret-color:#176eaa!important;
+}
+input::placeholder,textarea::placeholder{color:#8798a8!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#5b9bc6!important;box-shadow:0 0 0 3px rgba(35,127,186,.13)!important}
+select option{background:#fff!important;color:#14283d!important}
+.priority-chip{background:#f5f8fb!important;color:#53677b!important;border:1px solid #dce5ed!important}
+.priority-chip.selected{background:#e8f3fa!important;color:#125f98!important;border-color:#a9cde3!important}
+/* Diagnose-Terminal bleibt als bewusst technischer Kontrastbereich erhalten */
+.terminal,.terminal-body{background:#102131!important;border:1px solid #29465d!important;border-radius:12px!important;color:#eaf3f9!important}
+.terminal *{color:#eaf3f9!important}
+.terminal-bar{background:#193248!important;border-color:#29465d!important}
+.diag-row{border-bottom-color:rgba(255,255,255,.1)!important}
+/* Footer, Login und Ladebildschirm */
+footer{background:rgba(255,255,255,.96)!important;border-top:1px solid #e1e8f0!important;color:#718397!important;backdrop-filter:blur(14px)!important}
+footer .credit b{color:#176eaa!important}
+#authOverlay,#startupOverlay{background:rgba(12,31,48,.72)!important;backdrop-filter:blur(9px)!important}
+.auth-card,.startup-card,.compat-notice-card{
+  background:#fff!important;color:#14283d!important;border:1px solid #e1e8f0!important;
+  border-radius:18px!important;box-shadow:0 22px 65px rgba(8,28,45,.2)!important;
+}
+.auth-card h2,.startup-card h2{color:#14283d!important}
+.auth-card p.sub,.startup-card>p,#startupStatus,#startupDescription{color:#5d7185!important}
+.startup-mark{background:linear-gradient(135deg,#237fba,#125f9b)!important}
+.startup-spinner{border-color:#dce9f2!important;border-top-color:#176eaa!important}
+.startup-check{background:#f5f8fb!important;color:#53677b!important}
+/* Kleine Elemente und Statusfarben */
+.badge.open{background:#eaf4fb!important;color:#125f98!important}
+.empty-state{background:#f8fafc!important;border-color:#dce5ed!important;color:#718397!important}
+.tx-bar{background:#fff!important;border:1px solid #e1e8f0!important;border-radius:12px!important;box-shadow:0 4px 15px rgba(20,48,75,.035)!important}
+.tx-input-wrap{background:#f7fafc!important;border-color:#e1e8f0!important}
+.tx-input-wrap span{color:#53677b!important}
+.tx-input-wrap input{background:#fff!important;color:#14283d!important}
+/* Mobile */
+@media(max-width:760px){
+  header{min-height:0!important;padding:12px 14px!important;flex-wrap:wrap!important;justify-content:center!important}
+  header .brand{justify-content:center!important;width:100%!important}
+  header .brand-logo{width:112px!important;max-height:70px!important}
+  .header-right{width:100%!important;justify-content:center!important;gap:7px!important}
+  #mainNav{width:calc(100% - 20px)!important;margin:10px auto 18px!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+  #mainNav .tab-btn{font-size:12px!important;padding:9px 12px!important}
+  main{padding:6px 12px 112px!important}
+  .dashboard-welcome{padding:20px!important}
+  .panel{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
